@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d3" for="node" attr.name="members" attr.type="string"/>
+<key id="d2" for="node" attr.name="avgWeight" attr.type="double"/>
+<key id="d1" for="node" attr.name="avgSize" attr.type="double"/>
+<key id="d0" for="node" attr.name="memberCount" attr.type="long"/>
+<graph edgedefault="directed"><node id="0">
+  <data key="d0">68</data>
+  <data key="d1">44.13235294117647</data>
+  <data key="d2">8.083713235294118</data>
+  <data key="d3">Cheetah,Wolf,Leopard,Koala,Dog,Cat,Rabbit,Fox,Hyena,Jackal,Eagle,Falcon,Parrot,Penguin,Swan,Duck,Goose,Peacock,Turkey,Chicken,Pigeon,Seagull,Octopus,Squid,Crab,Lobster,Clownfish,Salmon,Trout,Carp,Frog,Toad,Salamander,Newt,Lizard,Gecko,Chameleon,Iguana,Snake,Cobra,Viper,Butterfly,Bee,Ant,Dragonfly,Grasshopper,Ladybug,Moth,Wasp,Mosquito,Fly,Spider,Scorpion,Centipede,Millipede,Earthworm,Snail,Slug,Jellyfish,Starfish,Sea urchin,Coral,Herring,Anchovy,Mackerel,Otter,Beaver,Hedgehog</data>
+</node>
+<node id="1">
+  <data key="d0">1</data>
+  <data key="d1">3200.0</data>
+  <data key="d2">150000.0</data>
+  <data key="d3">horse</data>
+</node>
+<node id="2">
+  <data key="d0">1</data>
+  <data key="d1">3000.0</data>
+  <data key="d2">30000.0</data>
+  <data key="d3">Whale</data>
+</node>
+<node id="3">
+  <data key="d0">1</data>
+  <data key="d1">370.0</data>
+  <data key="d2">2300.0</data>
+  <data key="d3">Rhinoceros</data>
+</node>
+<node id="4">
+  <data key="d0">1</data>
+  <data key="d1">300.0</data>
+  <data key="d2">6000.0</data>
+  <data key="d3">Elephant</data>
+</node>
+<node id="5">
+  <data key="d0">9</data>
+  <data key="d1">322.77777777777777</data>
+  <data key="d2">600.0</data>
+  <data key="d3">Buffalo,Camel,Horse,Moose,Shark,Crocodile,Alligator,Swordfish,Manatee</data>
+</node>
+<node id="6">
+  <data key="d0">3</data>
+  <data key="d1">350.0</data>
+  <data key="d2">1233.3333333333333</data>
+  <data key="d3">Giraffe,Hippopotamus,Walrus</data>
+</node>
+<node id="7">
+  <data key="d0">17</data>
+  <data key="d1">177.94117647058823</data>
+  <data key="d2">183.8235294117647</data>
+  <data key="d3">Lion,Zebra,Bear,Tiger,Kangaroo,Panda,Donkey,Deer,Elk,Ostrich,Dolphin,Seal,Tuna,Python,Tortoise,Turtle,Stingray</data>
+</node>
+</graph></graphml>
