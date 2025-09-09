@@ -67,7 +67,7 @@ def export_meta(G, out_dir='build/metamodel'):
                 clean_attrs[k] = v2
         edges.append({'source': u, 'target': v, **clean_attrs})
 
-    # JSON dosyasına yaz
+    # JSON export
     with open(os.path.join(out_dir, 'metamodel.json'), 'w', encoding='utf-8') as f:
         json.dump({'nodes': nodes, 'edges': edges}, f, ensure_ascii=False, indent=2)
 

@@ -1,6 +1,8 @@
 # llm_explainer.py
 import os
 import json
+from dotenv import load_dotenv
+load_dotenv()  
 
 def explain_cluster_with_template(summary):
     # Simple fallback explanation if no API key
@@ -8,9 +10,7 @@ def explain_cluster_with_template(summary):
 
 def explain_clusters(summaries, model='gpt-4o-mini'):
     
-    api_key = "YOUR_API_KEY";
-    print(f"[llm] Using model: {model}");
-    print("api_key:", "set" if api_key else "NOT set")
+    api_key = os.getenv("OPENAI_API_KEY") 
     explanations = {}
     if not api_key:
         print("[llm] OPENAI_API_KEY not set — using template fallback.")
@@ -22,9 +22,9 @@ def explain_clusters(summaries, model='gpt-4o-mini'):
     openai.api_key = api_key
     for s in summaries:
         prompt = f"""Describe this animal cluster concisely:
-Members sample: {', '.join(s['members'][:5])}
-Avg size: {s['avgSize']}, Avg weight: {s['avgWeight']}
-Return 1-2 short sentences."""
+                        Members sample: {', '.join(s['members'][:5])}
+                        Avg size: {s['avgSize']}, Avg weight: {s['avgWeight']}
+                        Return 1-2 short sentences."""
         try:
             resp = openai.ChatCompletion.create(
                 model=model,
@@ -36,6 +36,3 @@ Return 1-2 short sentences."""
         except Exception as e:
             explanations[s['id']] = explain_cluster_with_template(s) + f" (LLM error: {e})"
     return explanations
-
-
-
