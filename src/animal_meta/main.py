@@ -50,7 +50,7 @@ def add_new_animal_with_threshold(data, model, new_animal, threshold=500):
     )
     min_dist = distances[0]
 
-    print(f"Yeni hayvan {new_animal['name']} için en yakın cluster mesafesi: {min_dist:.2f}")
+    print(f"Nearest cluster distance is : {min_dist:.2f} for the new Animal {new_animal['name']} ")
     
     if min_dist > threshold:
         print("🚨 New cluster opening...")
@@ -114,7 +114,7 @@ if __name__ == "__main__":
 
     # New animals
     new_animal1 = {'name': 'horse', 'size': 3200, 'weight': 150000}
-    new_animal2 = {'name': 'wolf', 'size': 50, 'weight': 45}
+    #new_animal2 = {'name': 'wolf', 'size': 50, 'weight': 45}
 
     clustered, model = add_new_animal_with_threshold(clustered, model, new_animal1, threshold=500)
     #clustered, model = add_new_animal_with_threshold(clustered, model, new_animal2, threshold=500)
