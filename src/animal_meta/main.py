@@ -6,7 +6,7 @@ import os, json
 from joblib import dump
 from meta_model import summarize_clusters, build_graph_from_summaries, export_meta
 from llm_explainer import explain_clusters
-from ecore_exporter import export_summaries_to_ecore
+from ecore_exporter import export_summaries_to_ecore, visualize_ecore
 
 def initial_clustering(data, n_clusters=7):
     df = pd.DataFrame(data)
@@ -53,7 +53,7 @@ def add_new_animal_with_threshold(data, model, new_animal, threshold=500):
     print(f"Nearest cluster distance is : {min_dist:.2f} for the new Animal {new_animal['name']} ")
     
     if min_dist > threshold:
-        print("🚨 New cluster opening...")
+        print("New cluster opening...")
         
         data_plus = pd.concat([data.drop(columns=['cluster']), df_new], ignore_index=True)
        
@@ -62,7 +62,7 @@ def add_new_animal_with_threshold(data, model, new_animal, threshold=500):
         plot_clusters(data_plus, model_new, new_animal, title=f"After adding {new_animal['name']} (new cluster)")
         return data_plus, model_new
     else:
-        print("✅ Assign one of the cluster...")
+        print("Assign one of the cluster...")
         df_new['cluster'] = closest[0]
         data_new = pd.concat([data, df_new], ignore_index=True)
         plot_clusters(data_new, model, new_animal, title=f"After adding {new_animal['name']} (existing cluster)")
@@ -75,11 +75,11 @@ def save_build_outputs(data, model, build_dir="build"):
     # 1. Model
     model_path = os.path.join(build_dir, "kmeans_model.joblib")
     dump(model, model_path)
-    print(f"✅ Model recorded: {model_path}")
+    print(f"Model recorded: {model_path}")
 
     animals_path = os.path.join(build_dir, "animals.json")
     data.to_json(animals_path, orient="records", indent=2)
-    print(f"✅ Animals recorded: {animals_path}")
+    print(f"Animals recorded: {animals_path}")
 
     clusters = [
         {"id": i, "center_size": float(center[0]), "center_weight": float(center[1])}
@@ -93,7 +93,7 @@ def save_build_outputs(data, model, build_dir="build"):
     clusters_path = os.path.join(build_dir, "clusters.json")
     with open(clusters_path, "w", encoding="utf-8") as f:
         json.dump(clusters, f, indent=2)
-    print(f"✅ Clusters recorded: {clusters_path}")
+    print(f"Clusters recorded: {clusters_path}")
 
 
 if __name__ == "__main__":
@@ -113,11 +113,11 @@ if __name__ == "__main__":
     plot_clusters(clustered, model, title="Initial clusters")
 
     # New animals
-    new_animal1 = {'name': 'horse', 'size': 3200, 'weight': 150000}
-    #new_animal2 = {'name': 'wolf', 'size': 50, 'weight': 45}
+    # new_animal1 = {'name': 'horse', 'size': 3200, 'weight': 150000}
+    new_animal2 = {'name': 'wolf', 'size': 50, 'weight': 45}
 
-    clustered, model = add_new_animal_with_threshold(clustered, model, new_animal1, threshold=500)
-    #clustered, model = add_new_animal_with_threshold(clustered, model, new_animal2, threshold=500)
+    #clustered, model = add_new_animal_with_threshold(clustered, model, new_animal1, threshold=500)
+    clustered, model = add_new_animal_with_threshold(clustered, model, new_animal2, threshold=500)
 
     save_build_outputs(clustered, model);
 
@@ -133,4 +133,6 @@ if __name__ == "__main__":
     export_meta(G)
 
     export_summaries_to_ecore(summaries)
+    # Kullanım
+    visualize_ecore("build/metamodel/AnimalCluster.ecore")
     print("End-to-end finished.")

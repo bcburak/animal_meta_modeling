@@ -2,8 +2,10 @@
 import json
 from pyecore.ecore import EPackage, EClass, EAttribute, EReference, EInt, EDouble, EString
 from pyecore.resources import ResourceSet, URI
+import pyecore.ecore as Ecore
 import os, json
 import math
+import graphviz
 
 
 def export_summaries_to_ecore(summaries, out_dir='build/metamodel'):
@@ -61,5 +63,49 @@ def export_summaries_to_ecore(summaries, out_dir='build/metamodel'):
 
     model_res.save()
     print(f"[ecore] Model saved: {out_dir}/AnimalCluster.xmi")
+
+def visualize_ecore(ecore_file, out_file="ecore_graph"):
+    rset = ResourceSet()
+    resource = rset.get_resource(URI(ecore_file))
+    pkg = resource.contents[0]
+
+    dot = graphviz.Digraph(comment="Ecore Model")
+    dot.attr(rankdir="LR", size="8")
+
+    for cls in pkg.eClassifiers:
+        if isinstance(cls, Ecore.EClass):
+            label = f"{cls.name}|"
+            attrs = [f"+ {f.name}: {f.eType.name}" for f in cls.eStructuralFeatures if isinstance(f, Ecore.EAttribute)]
+            refs = [f"+ {f.name} → {f.eType.name}" for f in cls.eStructuralFeatures if isinstance(f, Ecore.EReference)]
+            label += "\\l".join(attrs + refs) + "\\l"
+            dot.node(cls.name, f"{{ {label} }}", shape="record")
+
+            for ref in [f for f in cls.eStructuralFeatures if isinstance(f, Ecore.EReference)]:
+                dot.edge(cls.name, ref.eType.name, label=ref.name)
+
+    dot.render(out_file, format="png", cleanup=True)
+    print(f"[graphviz] Diagram exported to {out_file}.png")
+
+# def visualize_ecore(ecore_file, out_file="ecore_graph"):
+#     rset = ResourceSet()
+#     resource = rset.get_resource(URI(ecore_file))
+#     pkg = resource.contents[0]
+
+#     dot = graphviz.Digraph(comment="Ecore Model")
+#     dot.attr(rankdir="LR", size="8")
+
+#     for cls in pkg.eClassifiers:
+#         if isinstance(cls, ecore.EClass):
+#             label = f"{cls.name}|"
+#             attrs = [f"+ {f.name}: {f.eType.name}" for f in cls.eStructuralFeatures if isinstance(f, ecore.EAttribute)]
+#             refs = [f"+ {f.name} → {f.eType.name}" for f in cls.eStructuralFeatures if isinstance(f, ecore.EReference)]
+#             label += "\\l".join(attrs + refs) + "\\l"
+#             dot.node(cls.name, f"{{ {label} }}", shape="record")
+
+#             for ref in [f for f in cls.eStructuralFeatures if isinstance(f, ecore.EReference)]:
+#                 dot.edge(cls.name, ref.eType.name, label=ref.name)
+
+#     dot.render(out_file, format="png", cleanup=True)
+#     print(f"[graphviz] Diagram exported to {out_file}.png")
 
 
